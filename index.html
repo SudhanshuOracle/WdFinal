@@ -3,26 +3,603 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Al-Baik World — Charcoal Shawarma & Broasted Chicken, Bhadohi</title>
+    <title>Al-Baik World — Charcoal Shawarma &amp; Broasted Chicken, Bhadohi</title>
     <meta
       name="description"
       content="Official landing page and interactive menu configurator for Al-Baik World in Bhadohi, Uttar Pradesh — featuring charcoal chicken shawarma, golden broasted chicken, and pickup ordering."
     />
-    <meta property="og:title" content="Al-Baik World — Charcoal Shawarma & Broasted Chicken, Bhadohi" />
+    <meta
+      property="og:title"
+      content="Al-Baik World — Charcoal Shawarma &amp; Broasted Chicken, Bhadohi"
+    />
     <meta
       property="og:description"
       content="Official landing page and interactive menu configurator for Al-Baik World in Bhadohi, Uttar Pradesh — featuring charcoal chicken shawarma, golden broasted chicken, and pickup ordering."
     />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,50..100,1,600..800;1,9..144,50..100,1,600..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#hero" class="brand-lockup" aria-label="Al-Baik World Home">
+          <svg
+            class="brand-mark"
+            width="24"
+            height="24"
+            viewBox="0 0 28 28"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M14 3.5V24.5M9 10C9 7.8 11.2 6.2 14 6.2C16.8 6.2 19 7.8 19 10C19 14.2 17.2 19.6 14 21.8C10.8 19.6 9 14.2 9 10Z"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M10.4 12.2H17.6M11.4 16.4H16.6"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="brand-wordmark">Al-Baik World</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#showcase" class="nav-link">Showcase</a>
+          <a href="#compare" class="nav-link">Signature</a>
+          <a href="#craft" class="nav-link">Kitchen</a>
+          <a href="#order" class="nav-link">Menu</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn theme-toggle"
+            id="theme-toggle"
+            aria-label="Toggle color theme"
+            title="Switch light or dark theme"
+          >
+            <svg
+              id="theme-icon-sun"
+              width="19"
+              height="19"
+              viewBox="0 0 256 256"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle cx="128" cy="128" r="56" stroke="currentColor" stroke-width="18" />
+              <line x1="128" y1="24" x2="128" y2="44" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
+              <line x1="128" y1="212" x2="128" y2="232" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
+              <line x1="24" y1="128" x2="44" y2="128" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
+              <line x1="212" y1="128" x2="232" y2="128" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
+              <line x1="54" y1="54" x2="68" y2="68" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
+              <line x1="188" y1="188" x2="202" y2="202" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
+              <line x1="54" y1="202" x2="68" y2="188" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
+              <line x1="188" y1="68" x2="202" y2="54" stroke="currentColor" stroke-width="18" stroke-linecap="round" />
+            </svg>
+            <svg
+              id="theme-icon-moon"
+              width="19"
+              height="19"
+              viewBox="0 0 256 256"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M210.69 158.18A96.78 96.78 0 0 1 192 160 96.11 96.11 0 0 1 96 64a96.78 96.78 0 0 1 1.82-18.69A96.04 96.04 0 1 0 210.69 158.18Z"
+                stroke="currentColor"
+                stroke-width="18"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn bag-trigger"
+            id="bag-trigger"
+            aria-label="Open order bag"
+          >
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 256 256"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect
+                x="32"
+                y="72"
+                width="192"
+                height="144"
+                rx="16"
+                stroke="currentColor"
+                stroke-width="18"
+              />
+              <path
+                d="M88 72V64a40 40 0 0 1 80 0v8"
+                stroke="currentColor"
+                stroke-width="18"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span class="bag-count" id="bag-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- SECTION 1: Asymmetric Split Hero -->
+      <section id="hero" class="hero">
+        <canvas
+          id="hero-gl-canvas"
+          class="hero-canvas"
+          aria-hidden="true"
+        ></canvas>
+
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-meta">
+              <span>Bhadohi, Uttar Pradesh</span>
+              <span aria-hidden="true">·</span>
+              <span>Open daily · 12:00 PM – 11:00 PM</span>
+            </div>
+            <h1 class="hero-title">
+              Carved over <em>charcoal.</em>
+            </h1>
+            <p class="hero-sub">
+              Slow-roasted chicken shawarma shaved hot off the vertical spit,
+              paired with pressure-broasted golden chicken and house-whipped
+              garlic toum in the heart of Bhadohi.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#order" class="btn btn-primary">Order Pickup</a>
+              <a href="#showcase" class="btn btn-ghost">
+                Explore Kitchen
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 256 256"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <line
+                    x1="64"
+                    y1="64"
+                    x2="192"
+                    y2="192"
+                    stroke="currentColor"
+                    stroke-width="20"
+                    stroke-linecap="round"
+                  />
+                  <polyline
+                    points="88 192 192 192 192 88"
+                    stroke="currentColor"
+                    stroke-width="20"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-stage" id="hero-stage">
+            <div class="dish-tilt-wrap" id="dish-tilt-wrap">
+              <img
+                src="./assets/images/shawarma_hero.jpg"
+                alt="Al-Baik World signature charcoal chicken shawarma wrap with toasted flatbread and whipped garlic toum"
+                class="dish-hero-img"
+                id="hero-dish-img"
+                data-style="classic"
+                data-fallback="Signature Chicken Shawarma"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="dish-shadow" id="dish-shadow" aria-hidden="true"></div>
+
+            <div
+              class="hero-swatches"
+              id="hero-swatches"
+              role="radiogroup"
+              aria-label="Select shawarma flavor style"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Pinned 4-Stage Full-Bleed Culinary Showcase -->
+      <section id="showcase" class="showcase-pin">
+        <div class="showcase-viewport" id="showcase-viewport">
+          <div class="showcase-frames" id="showcase-frames"></div>
+
+          <div class="showcase-hud">
+            <div class="showcase-caption" id="showcase-caption">
+              <h2 class="caption-title" id="caption-title">Carved From the Spit</h2>
+              <p class="caption-sub" id="caption-sub">
+                12-hour spice-marinated chicken shaved hot off glowing charcoal
+              </p>
+            </div>
+
+            <div
+              class="showcase-dots"
+              id="showcase-dots"
+              role="tablist"
+              aria-label="Kitchen showcase scenes"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Interactive Split Comparison Slider -->
+      <section id="compare" class="compare-section">
+        <div class="container compare-grid">
+          <div class="comparison-wrap" id="comparison-wrap">
+            <div class="comparison-layer">
+              <img
+                src="./assets/images/broasted_chicken.jpg"
+                alt="Golden crispy broasted fried chicken with garlic toum dip"
+                class="comparison-img"
+                data-fallback="Golden Broasted Chicken"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+
+            <div class="comparison-layer comparison-left" id="comparison-left">
+              <img
+                src="./assets/images/shawarma_wrap_cut.jpg"
+                alt="Freshly carved charcoal chicken shawarma roll with whipped garlic sauce"
+                class="comparison-img"
+                data-fallback="Charcoal Spit Shawarma"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+
+            <div
+              class="comparison-handle"
+              id="comparison-handle"
+              role="slider"
+              tabindex="0"
+              aria-label="Compare spit shawarma and broasted chicken"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="50"
+            >
+              <div class="handle-line"></div>
+              <div class="handle-knob">
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 256 256"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <polyline
+                    points="176 144 208 176 176 208"
+                    stroke="currentColor"
+                    stroke-width="20"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <line
+                    x1="48"
+                    y1="176"
+                    x2="208"
+                    y2="176"
+                    stroke="currentColor"
+                    stroke-width="20"
+                    stroke-linecap="round"
+                  />
+                  <polyline
+                    points="80 112 48 80 80 48"
+                    stroke="currentColor"
+                    stroke-width="20"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <line
+                    x1="208"
+                    y1="80"
+                    x2="48"
+                    y2="80"
+                    stroke="currentColor"
+                    stroke-width="20"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-copy">
+            <h2 class="section-title">
+              Smoky tender or <em>golden crisp.</em>
+            </h2>
+            <p class="section-sub">
+              Every order comes straight from two signature stations: stacked
+              spit chicken shaved off live embers, or pressure-broasted pieces
+              sealed under a craggy golden crust.
+            </p>
+
+            <div
+              class="segmented-control"
+              role="tablist"
+              aria-label="Compare house specialties"
+            >
+              <button
+                type="button"
+                role="tab"
+                class="seg-btn"
+                id="seg-spit"
+                aria-selected="false"
+              >
+                Spit Shawarma
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="seg-btn"
+                id="seg-broast"
+                aria-selected="false"
+              >
+                Broasted Crisp
+              </button>
+            </div>
+
+            <div class="compare-metrics">
+              <div class="metric-item">
+                <span class="metric-value">12h</span>
+                <span class="metric-label">Spice marinade</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">185°C</span>
+                <span class="metric-label">Pressure broast</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Asymmetric 3-Tile Editorial Bento -->
+      <section id="craft" class="bento-section">
+        <div class="container">
+          <div class="section-header-stack">
+            <h2 class="section-title">
+              Built around <em>the fire.</em>
+            </h2>
+          </div>
+
+          <div class="bento-grid" id="bento-grid">
+            <article class="bento-tile bento-tall reveal-tile">
+              <img
+                src="./assets/images/shawarma_spit.jpg"
+                alt="Freshly carved chicken shawarma roasted on a vertical charcoal rotisserie spit"
+                class="bento-img"
+                data-fallback="Hand-Carved Vertical Spit"
+                referrerpolicy="no-referrer"
+              />
+              <div class="bento-footer">
+                <h3 class="bento-title">Hand-Carved Vertical Spit</h3>
+                <p class="bento-sub">
+                  Stacked thighs roasted slow beside glowing charcoal and sliced
+                  crisp to order
+                </p>
+              </div>
+            </article>
+
+            <article class="bento-tile bento-top reveal-tile">
+              <img
+                src="./assets/images/zinger_burger.jpg"
+                alt="Crispy chicken zinger burger and wedges served in a woven basket"
+                class="bento-img"
+                data-fallback="Zinger &amp; Crunch Sides"
+                referrerpolicy="no-referrer"
+              />
+              <div class="bento-footer">
+                <h3 class="bento-title">Zingers &amp; Crunch Bites</h3>
+                <p class="bento-sub">
+                  Brioche zinger fillets, popcorn chicken, and house garlic toum
+                </p>
+              </div>
+            </article>
+
+            <article class="bento-tile bento-bottom reveal-tile">
+              <canvas
+                id="specs-gl-canvas"
+                class="specs-canvas"
+                aria-hidden="true"
+              ></canvas>
+              <div class="bento-footer bento-footer-specs">
+                <div>
+                  <h3 class="bento-title">Station Road, Bhadohi</h3>
+                  <p class="bento-sub">Near Janu Shaheed Mazar · 221401</p>
+                </div>
+                <span class="bento-spec-note">Fresh Daily</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Interactive Full Menu Configurator + Pickup Order -->
+      <section id="order" class="order-section">
+        <div class="container order-grid">
+          <div class="order-preview" id="order-preview">
+            <div class="order-plinth" aria-hidden="true"></div>
+            <div class="order-dish-frame" id="order-dish-frame">
+              <img
+                src="./assets/images/shawarma_hero.jpg"
+                alt="Signature charcoal chicken shawarma wrapped in toasted flatbread"
+                class="order-dish-img"
+                id="order-dish-img"
+                data-style="classic"
+                data-fallback="Signature Chicken Shawarma"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+
+          <div class="order-panel">
+            <div
+              class="category-tabs"
+              id="category-tabs"
+              role="tablist"
+              aria-label="Menu categories"
+            ></div>
+
+            <h2 class="section-title" id="order-dish-title">
+              Signature Chicken Shawarma
+            </h2>
+            <p class="order-price" id="order-price">₹140</p>
+
+            <div class="config-group">
+              <span class="config-label">Dish</span>
+              <div class="option-row" id="order-dish-row"></div>
+            </div>
+
+            <div class="config-group">
+              <span class="config-label" id="order-style-label">
+                Spice &amp; Glaze — House whipped toum &amp; toasted spice rub
+              </span>
+              <div class="option-row" id="order-style-row"></div>
+            </div>
+
+            <div class="config-group">
+              <span class="config-label">Portion</span>
+              <div class="option-row" id="order-size-row"></div>
+            </div>
+
+            <div class="spec-list">
+              <div class="spec-row">
+                <span class="spec-key">Marinade</span>
+                <span class="spec-val" id="spec-marinade"></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Preparation</span>
+                <span class="spec-val" id="spec-preparation"></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Served With</span>
+                <span class="spec-val" id="spec-pairing"></span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-primary btn-full"
+              id="add-to-bag-btn"
+            >
+              <span id="add-to-bag-label">Add to Order — ₹140</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-brand">Al-Baik World</span>
+        <a
+          href="https://maps.app.goo.gl/U1jwfWd3gxrJu5we7"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >
+          Station Road, Bhadohi · 221401 · Get Directions
+        </a>
+        <span class="footer-copy">
+          © 2026 Al-Baik World · Made by Sudhanshu Jaiswar
+        </span>
+      </div>
+    </footer>
+
+    <!-- Slide-Over Order Bag & Pickup Confirmation Drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside
+      class="bag-drawer"
+      id="bag-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      hidden
+    >
+      <div class="drawer-header">
+        <h2 id="drawer-title" class="drawer-title">Your Order</h2>
+        <button
+          type="button"
+          class="icon-btn"
+          id="drawer-close"
+          aria-label="Close order drawer"
+        >
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 256 256"
+            fill="none"
+            aria-hidden="true"
+          >
+            <line
+              x1="200"
+              y1="56"
+              x2="56"
+              y2="200"
+              stroke="currentColor"
+              stroke-width="20"
+              stroke-linecap="round"
+            />
+            <line
+              x1="200"
+              y1="200"
+              x2="56"
+              y2="56"
+              stroke="currentColor"
+              stroke-width="20"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body" id="drawer-body"></div>
+
+      <div class="drawer-footer" id="drawer-footer" hidden>
+        <div class="drawer-total-row">
+          <span>Pickup Total</span>
+          <span class="drawer-total" id="drawer-total">₹0</span>
+        </div>
+        <button
+          type="button"
+          class="btn btn-primary btn-full"
+          id="checkout-btn"
+        >
+          Confirm Pickup Order
+        </button>
+      </div>
+    </aside>
+
+    <!-- GSAP, ScrollTrigger & Lenis (graceful fallback if opened offline) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+
+    <!-- Modular Vanilla JavaScript -->
+    <script defer src="./js/menu.js"></script>
+    <script defer src="./js/heroCanvas.js"></script>
+    <script defer src="./js/specsCanvas.js"></script>
+    <script defer src="./js/main.js"></script>
   </body>
 </html>

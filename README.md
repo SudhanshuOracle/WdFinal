@@ -10,7 +10,7 @@ Repository: [github.com/SudhanshuOracle/WD-Final-project](https://github.com/Sud
 
 ## About the Project
 
-The goal of this project was to build a fast, single-page storefront for a local restaurant using modern front-end tooling, custom scroll choreography, and responsive CSS without relying on heavy UI frameworks.
+The goal of this project was to build a fast, single-page storefront for a local restaurant using pure HTML, CSS, and vanilla JavaScript—with custom scroll choreography, interactive canvas effects, and responsive layouts without any front-end frameworks or build steps.
 
 ### What is included
 
@@ -24,36 +24,51 @@ The goal of this project was to build a fast, single-page storefront for a local
 
 ---
 
-## Tech Stack
+## Tech Stack & Folder Structure
 
-- **React 19** + **TypeScript**
-- **Vite** (configured with relative paths for static hosting)
-- **GSAP** (`ScrollTrigger`) & **Lenis** for scroll animations
+- **HTML5**, **CSS3**, and **Vanilla JavaScript** (no React, no TypeScript, no build tools required)
 - **WebGL2** & **HTML5 Canvas** for the hero shader and rotating rotisserie wireframe
+- **GSAP** (`ScrollTrigger`) & **Lenis** loaded via CDN (with graceful fallback when offline)
 - **Google Fonts** — *Fraunces* (headings), *Plus Jakarta Sans* (body), and *Space Mono* (prices and specs)
+
+```text
+.
+├── index.html          # Main landing page markup
+├── css/
+│   └── style.css       # Full theme, layout, animation, and responsive styles
+├── js/
+│   ├── menu.js         # Business info, menu items, pricing, and showcase scenes
+│   ├── heroCanvas.js   # WebGL2 contour shader for the hero section
+│   ├── specsCanvas.js  # Canvas 2D rotating vertical shawarma spit wireframe
+│   └── main.js         # Theme toggle, slider, configurator, cart, and scroll motion
+└── assets/
+    ├── favicon.svg     # Site icon
+    └── images/         # Restaurant food photography
+```
 
 ---
 
 ## Running Locally
 
-Make sure you have Node.js (v18 or higher) installed.
+Because the site is pure HTML, CSS, and JavaScript, you can simply double-click `index.html` in your file explorer to open it directly in any browser—no installation needed.
+
+If you prefer running a local HTTP server (requires Node.js):
 
 ```bash
 git clone https://github.com/SudhanshuOracle/WD-Final-project.git
 cd WD-Final-project
-npm install
 npm run dev
 ```
 
-The dev server starts on `http://localhost:3000`.
+The local server starts on `http://localhost:3000`.
 
-### Other scripts
+### Optional utility commands
 
 ```bash
-# Type-check with TypeScript
+# Check JavaScript syntax
 npm run lint
 
-# Build the production bundle into dist/
+# Copy static site files into dist/
 npm run build
 ```
 
@@ -61,14 +76,13 @@ npm run build
 
 ## Deploying to GitHub Pages
 
-The repository is already set up for GitHub Pages:
+All asset paths are relative (`./css/`, `./js/`, `./assets/`), so the site works directly under `/WD-Final-project/` on GitHub Pages.
 
-1. `vite.config.ts` uses `base: './'` so images, styles, and scripts load properly under `/WD-Final-project/`.
-2. `.github/workflows/deploy.yml` automatically builds and publishes the `dist/` folder on every push to `main`.
+`.github/workflows/deploy.yml` automatically packages and publishes the static site on every push to `main`.
 
 To enable it on GitHub:
 1. Go to **Settings > Pages** in this repository.
-2. Under **Build and deployment > Source**, select **GitHub Actions**.
+2. Under **Build and deployment > Source**, select **GitHub Actions** (or deploy straight from the `main` branch root).
 3. Push to `main` (or trigger the workflow manually from the **Actions** tab).
 
 Once deployed, the site will be live at `https://sudhanshuoracle.github.io/WD-Final-project/`.
